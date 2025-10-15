@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار إدارة المستخدمين</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2a5298;
+        }
+        .user-list {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>اختبار إدارة المستخدمين</h1>
+        
+        <div class="test-section">
+            <h3>1. اختبار تحميل المستخدمين</h3>
+            <button onclick="testLoadUsers()">تحميل المستخدمين</button>
+            <div id="loadResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. اختبار إضافة مستخدم جديد</h3>
+            <button onclick="testAddUser()">إضافة مستخدم تجريبي</button>
+            <div id="addResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. اختبار تسجيل الدخول</h3>
+            <button onclick="testLogin()">اختبار تسجيل الدخول</button>
+            <div id="loginResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. اختبار تعديل مستخدم</h3>
+            <button onclick="testEditUser()">تعديل مستخدم</button>
+            <div id="editResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>5. قائمة المستخدمين الحالية</h3>
+            <button onclick="showUsers()">عرض المستخدمين</button>
+            <div id="usersList"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>6. إعادة تعيين النظام</h3>
+            <button onclick="resetSystem()">إعادة تعيين</button>
+            <div id="resetResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // Test functions
+        function testLoadUsers() {
+            const result = document.getElementById('loadResult');
+            try {
+                const users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+                if (users.length > 0) {
+                    result.innerHTML = `<div class="success">✅ تم تحميل ${users.length} مستخدم بنجاح</div>`;
+                } else {
+                    result.innerHTML = `<div class="info">ℹ️ لا توجد مستخدمين محفوظة</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في تحميل المستخدمين: ${error.message}</div>`;
+            }
+        }
+
+        function testAddUser() {
+            const result = document.getElementById('addResult');
+            try {
+                const testUser = {
+                    username: 'testuser',
+                    password: 'test123',
+                    role: 'user',
+                    permissions: {
+                        view: true,
+                        edit: false,
+                        delete: false,
+                        print: true,
+                        signature: true,
+                        documents: false,
+                        manageUsers: false
+                    }
+                };
+
+                let users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+                
+                // Check if user already exists
+                if (users.some(u => u.username === testUser.username)) {
+                    result.innerHTML = `<div class="info">ℹ️ المستخدم التجريبي موجود بالفعل</div>`;
+                    return;
+                }
+
+                users.push(testUser);
+                localStorage.setItem('systemUsers', JSON.stringify(users));
+                result.innerHTML = `<div class="success">✅ تم إضافة المستخدم التجريبي بنجاح</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في إضافة المستخدم: ${error.message}</div>`;
+            }
+        }
+
+        function testLogin() {
+            const result = document.getElementById('loginResult');
+            try {
+                const users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+                const testUser = users.find(u => u.username === 'testuser' && u.password === 'test123');
+                
+                if (testUser) {
+                    result.innerHTML = `<div class="success">✅ تسجيل الدخول نجح للمستخدم: ${testUser.username}</div>`;
+                } else {
+                    result.innerHTML = `<div class="error">❌ فشل تسجيل الدخول - المستخدم غير موجود</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في تسجيل الدخول: ${error.message}</div>`;
+            }
+        }
+
+        function testEditUser() {
+            const result = document.getElementById('editResult');
+            try {
+                let users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+                const userIndex = users.findIndex(u => u.username === 'testuser');
+                
+                if (userIndex !== -1) {
+                    users[userIndex].password = 'newpassword123';
+                    users[userIndex].permissions.edit = true;
+                    localStorage.setItem('systemUsers', JSON.stringify(users));
+                    result.innerHTML = `<div class="success">✅ تم تعديل المستخدم بنجاح</div>`;
+                } else {
+                    result.innerHTML = `<div class="error">❌ المستخدم غير موجود للتعديل</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في تعديل المستخدم: ${error.message}</div>`;
+            }
+        }
+
+        function showUsers() {
+            const result = document.getElementById('usersList');
+            try {
+                const users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+                if (users.length === 0) {
+                    result.innerHTML = `<div class="info">ℹ️ لا توجد مستخدمين</div>`;
+                    return;
+                }
+
+                let html = '<div class="user-list">';
+                users.forEach((user, index) => {
+                    html += `
+                        <div style="margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                            <strong>${user.username}</strong> (${user.role})<br>
+                            الصلاحيات: ${Object.entries(user.permissions).filter(([k,v]) => v).map(([k,v]) => k).join(', ')}
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في عرض المستخدمين: ${error.message}</div>`;
+            }
+        }
+
+        function resetSystem() {
+            const result = document.getElementById('resetResult');
+            try {
+                // Reset to default users
+                const defaultUsers = [
+                    {
+                        username: 'admin',
+                        password: 'admin123',
+                        role: 'admin',
+                        permissions: {
+                            view: true,
+                            edit: true,
+                            delete: true,
+                            print: true,
+                            signature: true,
+                            documents: true,
+                            manageUsers: true
+                        }
+                    },
+                    {
+                        username: 'user',
+                        password: 'user123',
+                        role: 'user',
+                        permissions: {
+                            view: true,
+                            edit: false,
+                            delete: false,
+                            print: true,
+                            signature: true,
+                            documents: false,
+                            manageUsers: false
+                        }
+                    }
+                ];
+
+                localStorage.setItem('systemUsers', JSON.stringify(defaultUsers));
+                localStorage.removeItem('currentUser');
+                result.innerHTML = `<div class="success">✅ تم إعادة تعيين النظام بنجاح</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ خطأ في إعادة التعيين: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-load users on page load
+        window.onload = function() {
+            testLoadUsers();
+        };
+    </script>
+</body>
+</html>

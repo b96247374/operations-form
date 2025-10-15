@@ -1,0 +1,4775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نموذج تأخير استلام أو تسليم - المملكة العربية السعودية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            flex: 1;
+            text-align: right;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-right {
+            flex: 1;
+            text-align: left;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .ministry-logo {
+            width: 60px;
+            height: 60px;
+            background: #00a651;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-inner {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .palm-tree {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 6px;
+            background: #00a651;
+        }
+
+        .palm-tree::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 6px solid #00a651;
+        }
+
+        .palm-tree::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            border-bottom: 4px solid #00a651;
+        }
+
+        .palm-fronds {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 8px;
+        }
+
+        .palm-fronds::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 2px solid transparent;
+            border-right: 2px solid transparent;
+            border-bottom: 4px solid #00a651;
+            transform: rotate(-30deg);
+        }
+
+        .palm-fronds::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-left: 2px solid transparent;
+            border-right: 2px solid transparent;
+            border-bottom: 4px solid #00a651;
+            transform: rotate(30deg);
+        }
+
+        .crossed-swords {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 1px;
+            background: #00a651;
+        }
+
+        .crossed-swords::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 1px;
+            height: 8px;
+            background: #00a651;
+        }
+
+        .crossed-swords::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-45deg);
+            width: 1px;
+            height: 8px;
+            background: #00a651;
+        }
+
+        .logo-text {
+            position: absolute;
+            font-size: 3px;
+            font-weight: bold;
+            color: #00a651;
+            text-align: center;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .logo-text.top {
+            top: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5px;
+        }
+
+        .logo-text.bottom {
+            bottom: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5px;
+        }
+
+        .decorative-border {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 2px solid #00a651;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .decorative-border::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            border: 1px solid #00a651;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .wreath-pattern {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .wreath-pattern::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 1px solid #00a651;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .wreath-pattern::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            border: 1px solid #00a651;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00a651, #ffffff, #00a651);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .ministry {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .kingdom {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 30px 0;
+            padding: 15px;
+            border-bottom: 3px solid #1e3c72;
+        }
+
+        .form-selection {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 0 30px;
+        }
+
+        .form-option {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        .form-option:hover {
+            border-color: #1e3c72;
+            background-color: #f0f4ff;
+        }
+
+        .form-option.active {
+            border-color: #1e3c72;
+            background-color: #e8f2ff;
+            box-shadow: 0 4px 8px rgba(30, 60, 114, 0.2);
+        }
+
+        .form-option h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .form-option p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        .document-storage {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .document-storage h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .storage-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stored-documents {
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            background-color: white;
+        }
+
+        .stored-documents.show {
+            display: block;
+        }
+
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            background-color: #f9f9f9;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+
+        .document-item:last-child {
+            border-bottom: none;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-info h4 {
+            margin: 0 0 5px 0;
+            color: #1e3c72;
+            font-size: 14px;
+        }
+
+        .document-info p {
+            margin: 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .document-actions button {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .document-actions button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .unified-signature {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            width: 400px;
+            max-width: 90vw;
+        }
+
+        .unified-signature.show {
+            display: block;
+        }
+
+        .unified-signature h3 {
+            margin: 0 0 15px 0;
+            color: #1e3c72;
+            text-align: center;
+        }
+
+        .unified-signature canvas {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            height: 150px;
+        }
+
+        .unified-signature .signature-controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .signature-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .signature-overlay.show {
+            display: block;
+        }
+
+        .signature-locked {
+            pointer-events: none;
+            opacity: 0.7;
+            background-color: #f0f0f0;
+        }
+
+        .signature-locked canvas {
+            cursor: not-allowed;
+        }
+
+        .mobile-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e3c72;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        .mobile-link:hover {
+            background: #2a5298;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .mobile-link:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-link {
+                display: block;
+            }
+        }
+
+        /* Show mobile link on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .mobile-link {
+                display: block;
+            }
+        }
+
+        /* Ensure mobile link is visible on all mobile devices */
+        @media (max-width: 1024px) {
+            .mobile-link {
+                display: block;
+            }
+        }
+
+        /* Login System Styles */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 400px;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: #1e3c72;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-form input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .login-btn {
+            background: #1e3c72;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #2a5298;
+        }
+
+        .user-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e3c72;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        .manage-users-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        #dashboardBtn {
+            background: #28a745;
+        }
+
+        #dashboardBtn:hover {
+            background: #218838;
+        }
+
+        .manage-users-btn:hover {
+            background: #138496;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .document-viewer-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .document-viewer-panel.show {
+            display: block;
+        }
+
+        .document-preview {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+
+        .document-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Document Preview Styles */
+        .document-preview .document-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .document-preview .header {
+            border: 2px solid #000;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .document-preview .form-title {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            margin: 15px 0;
+            padding: 8px 0;
+            font-size: 16pt;
+            font-weight: bold;
+        }
+
+        .document-preview .info-grid {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .document-preview .info-row {
+            display: table-row;
+        }
+
+        .document-preview .info-cell {
+            display: table-cell;
+            width: 50%;
+            padding: 5px;
+            vertical-align: top;
+        }
+
+        .document-preview .form-group {
+            margin-bottom: 10px;
+        }
+
+        .document-preview .form-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .document-preview .field-value {
+            border: 1px solid #000;
+            background: white;
+            padding: 5px;
+            font-size: 11pt;
+            min-height: 20px;
+        }
+
+        .document-preview .signature-section {
+            border-top: 2px solid #000;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .document-preview .signature-row {
+            display: table;
+            width: 100%;
+        }
+
+        .document-preview .signature-cell {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding: 5px;
+        }
+
+        .document-preview .commander-info {
+            border: 1px solid #000;
+            padding: 10px;
+        }
+
+        .document-preview .commander-info h3 {
+            font-size: 12pt;
+            margin-bottom: 8px;
+        }
+
+        .document-preview .commander-info p {
+            font-size: 10pt;
+            margin-bottom: 3px;
+        }
+
+        .document-preview .signature-box {
+            border: 1px solid #000;
+            min-height: 60px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-management-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-height: 80vh;
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .user-management-panel.show {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            background: #f8f9fa;
+        }
+
+        .panel-header h3 {
+            margin: 0;
+            color: #1e3c72;
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-panel:hover {
+            color: #dc3545;
+        }
+
+        .panel-content {
+            padding: 20px;
+        }
+
+        .add-user-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .add-user-section h4,
+        .users-list-section h4 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .permissions-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .permissions-section h5 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .permission-checkboxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .permission-checkboxes .permission-item {
+            margin: 0;
+        }
+
+        .permission-checkboxes .permission-item label {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .permission-checkboxes .permission-item input[type="checkbox"] {
+            margin-left: 8px;
+            transform: scale(1.1);
+        }
+
+        .users-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+        }
+
+        .user-info-item {
+            flex: 1;
+        }
+
+        .user-info-item .username {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .user-info-item .role {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-permissions {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .user-info-item .permissions {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .permissions-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .dialog-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .dialog-content h4 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .dialog-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .permissions-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        .permissions-panel.show {
+            display: block;
+        }
+
+        .permissions-panel h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .permission-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .permission-item label {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .permission-item input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+
+        .save-permissions-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .save-permissions-btn:hover {
+            background: #218838;
+        }
+
+        .admin-controls {
+            display: none;
+        }
+
+        .admin-controls.show {
+            display: block;
+        }
+
+        .user-management {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            width: 300px;
+        }
+
+        .user-management.show {
+            display: block;
+        }
+
+        .user-management h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .user-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .user-form input,
+        .user-form select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .add-user-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-user-btn:hover {
+            background: #218838;
+        }
+
+        .users-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            background: #f8f9fa;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            margin-bottom: 5px;
+            background: white;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .delete-user-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .delete-user-btn:hover {
+            background: #c82333;
+        }
+
+        .rank-select {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            background-color: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+
+        .declaration {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-right: 4px solid #1e3c72;
+        }
+
+        .declaration h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .declaration p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #1e3c72;
+        }
+
+        .signature-box {
+            border: 2px dashed #ccc;
+            height: 100px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .signature-box:hover {
+            border-color: #1e3c72;
+            background-color: #f0f4ff;
+        }
+
+        .signature-box.has-signature {
+            border-color: #1e3c72;
+            background-color: white;
+        }
+
+        .commander-info {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 4px solid #1e3c72;
+        }
+
+        .commander-info h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .commander-info p {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2a5298;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: #00a651;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #008f47;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+        }
+
+        #signatureCanvas {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: crosshair;
+        }
+
+        .signature-controls {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .signature-controls button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .signature-controls button:hover {
+            background-color: #f0f0f0;
+        }
+
+        @media print {
+            @page {
+                margin: 0.3cm;
+                size: A4;
+            }
+            
+            body {
+                background-color: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 8pt !important;
+                line-height: 1.1 !important;
+                font-family: Arial, sans-serif !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+            
+            .action-buttons,
+            .form-selection,
+            .document-storage {
+                display: none !important;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+                border: 2px solid #000 !important;
+                margin-bottom: 15px !important;
+                padding: 10px !important;
+                text-align: center !important;
+            }
+            
+            .form-title {
+                color: black !important;
+                border-bottom: 2px solid #000 !important;
+                margin: 8px 0 !important;
+                padding: 5px 0 !important;
+                text-align: center !important;
+                font-size: 12pt !important;
+            }
+            
+            .form-section {
+                padding: 0 !important;
+            }
+            
+            .info-grid {
+                display: table !important;
+                width: 100% !important;
+                margin-bottom: 8px !important;
+            }
+            
+            .info-grid .form-group {
+                display: table-cell !important;
+                width: 50% !important;
+                padding: 3px !important;
+                vertical-align: top !important;
+            }
+            
+            .form-group {
+                margin-bottom: 4px !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .form-group label {
+                font-weight: bold !important;
+                color: black !important;
+                display: block !important;
+                margin-bottom: 3px !important;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                border: 1px solid #000 !important;
+                background: white !important;
+                color: black !important;
+                padding: 2px !important;
+                font-size: 8pt !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                min-height: 14px !important;
+            }
+            
+            .form-group textarea {
+                min-height: 30px !important;
+                resize: none !important;
+            }
+            
+            .declaration {
+                background: white !important;
+                border: 1px solid #000 !important;
+                padding: 6px !important;
+                margin: 8px 0 !important;
+                page-break-inside: avoid;
+            }
+            
+            .declaration h3 {
+                color: black !important;
+                font-size: 10pt !important;
+                margin-bottom: 4px !important;
+            }
+            
+            .declaration p {
+                color: black !important;
+                font-size: 8pt !important;
+                line-height: 1.2 !important;
+            }
+            
+            .signature-section {
+                border-top: 2px solid #000 !important;
+                padding-top: 8px !important;
+                margin-top: 10px !important;
+                page-break-inside: avoid;
+            }
+            
+            .signature-section > div {
+                display: table-cell !important;
+                width: 50% !important;
+                vertical-align: top !important;
+                padding: 3px !important;
+            }
+            
+            .commander-info {
+                background: white !important;
+                border: 1px solid #000 !important;
+                padding: 6px !important;
+            }
+            
+            .commander-info h3 {
+                color: black !important;
+                font-size: 10pt !important;
+                margin-bottom: 4px !important;
+            }
+            
+            .commander-info p {
+                color: black !important;
+                font-size: 8pt !important;
+                margin-bottom: 2px !important;
+            }
+            
+            .signature-box {
+                border: 1px solid #000 !important;
+                background: white !important;
+                min-height: 60px !important;
+                width: 100% !important;
+            }
+            
+            .signature-box canvas {
+                width: 100% !important;
+                height: 60px !important;
+            }
+            
+            .signature-controls {
+                display: none !important;
+            }
+            
+            .footer {
+                background: white !important;
+                color: black !important;
+                border-top: 2px solid #000 !important;
+                margin-top: 20px !important;
+                padding: 10px !important;
+                text-align: center !important;
+                font-size: 10pt !important;
+            }
+            
+            /* Ensure all content is visible and properly formatted */
+            * {
+                color: black !important;
+                background: white !important;
+            }
+            
+            /* Single page layout */
+            .form-content {
+                page-break-inside: avoid;
+            }
+            
+            /* Hide signature controls in print */
+            .signature-controls {
+                display: none !important;
+            }
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            * {
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            body {
+                padding: 5px;
+                font-size: 16px;
+                line-height: 1.4;
+                overflow-x: hidden;
+            }
+            
+            .container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 100vh;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            
+            .header-left,
+            .header-right {
+                text-align: center;
+                margin: 5px 0;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+                margin: 5px 0;
+            }
+            
+            .header p {
+                font-size: 12px;
+                margin: 0;
+            }
+            
+            .form-title {
+                font-size: 16px;
+                padding: 8px;
+                margin: 10px 0;
+            }
+            
+            .form-selection {
+                padding: 10px;
+            }
+            
+            .form-option {
+                padding: 15px;
+                margin: 10px 0;
+            }
+            
+            .form-option h3 {
+                font-size: 16px;
+            }
+            
+            .form-content {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .form-group label {
+                font-size: 14px;
+                margin-bottom: 8px;
+                display: block;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                font-size: 16px;
+                padding: 15px;
+                border-radius: 8px;
+                border: 2px solid #ddd;
+                width: 100%;
+                box-sizing: border-box;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+            }
+            
+            .form-group input:focus,
+            .form-group textarea:focus,
+            .form-group select:focus {
+                border-color: #1e3c72;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+            }
+            
+            .signature-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin: 20px 0;
+            }
+            
+            .signature-box {
+                min-height: 150px;
+                border: 2px solid #ddd;
+                border-radius: 8px;
+                position: relative;
+            }
+            
+            .signature-box canvas {
+                width: 100% !important;
+                height: 150px !important;
+                border-radius: 6px;
+            }
+            
+            .signature-controls {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .signature-controls button {
+                flex: 1;
+                min-width: 120px;
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+                margin: 20px 0;
+            }
+            
+            .btn {
+                padding: 15px 25px;
+                font-size: 16px;
+                border-radius: 8px;
+                width: 100%;
+                margin: 5px 0;
+                min-height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 15px;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin: 10px 0;
+            }
+            
+            .manage-users-btn,
+            .logout-btn {
+                width: 100%;
+                margin: 5px 0;
+                font-size: 16px;
+                padding: 12px 20px;
+                min-height: 45px;
+            }
+            
+            /* Login form mobile */
+            .login-container {
+                width: 95%;
+                max-width: 400px;
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .login-form input {
+                font-size: 16px;
+                padding: 15px;
+                margin: 10px 0;
+            }
+            
+            .login-form button {
+                font-size: 16px;
+                padding: 15px;
+                width: 100%;
+            }
+            
+            /* Document storage mobile */
+            .document-storage {
+                padding: 15px;
+            }
+            
+            .document-item {
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 8px;
+            }
+            
+            /* Modal mobile */
+            .modal {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 15px;
+            }
+            
+            /* Hide desktop-only elements */
+            .desktop-only {
+                display: none !important;
+            }
+        }
+
+        /* Mobile print styles */
+        @media print and (max-width: 768px) {
+            @page {
+                margin: 0.1cm;
+                size: A4;
+                orientation: portrait;
+            }
+            
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            body {
+                font-size: 6pt !important;
+                line-height: 0.9 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                overflow: visible !important;
+            }
+            
+            .container {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            
+            .header {
+                padding: 2px !important;
+                margin-bottom: 3px !important;
+                font-size: 7pt !important;
+                background: white !important;
+                color: black !important;
+                border: 1px solid #000 !important;
+            }
+            
+            .header h1 {
+                font-size: 8pt !important;
+                margin: 1px 0 !important;
+            }
+            
+            .header p {
+                font-size: 6pt !important;
+                margin: 0 !important;
+            }
+            
+            .form-title {
+                font-size: 9pt !important;
+                padding: 2px !important;
+                margin: 2px 0 !important;
+                border-bottom: 1px solid #000 !important;
+            }
+            
+            .form-content {
+                padding: 2px !important;
+            }
+            
+            .info-grid {
+                display: table !important;
+                width: 100% !important;
+                margin-bottom: 3px !important;
+            }
+            
+            .form-group {
+                display: table-cell !important;
+                width: 50% !important;
+                padding: 1px !important;
+                margin-bottom: 1px !important;
+                vertical-align: top !important;
+            }
+            
+            .form-group label {
+                font-size: 6pt !important;
+                margin-bottom: 1px !important;
+                font-weight: bold !important;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                font-size: 6pt !important;
+                padding: 1px !important;
+                min-height: 10px !important;
+                border: 1px solid #000 !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            
+            .form-group textarea {
+                min-height: 15px !important;
+            }
+            
+            .declaration {
+                padding: 2px !important;
+                margin: 2px 0 !important;
+                border: 1px solid #000 !important;
+                background: white !important;
+            }
+            
+            .declaration h3 {
+                font-size: 7pt !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .declaration p {
+                font-size: 6pt !important;
+                line-height: 0.9 !important;
+            }
+            
+            .signature-section {
+                padding-top: 2px !important;
+                margin-top: 3px !important;
+                border-top: 1px solid #000 !important;
+            }
+            
+            .signature-section > div {
+                display: table-cell !important;
+                width: 50% !important;
+                padding: 1px !important;
+                vertical-align: top !important;
+            }
+            
+            .commander-info {
+                padding: 2px !important;
+                border: 1px solid #000 !important;
+                background: white !important;
+            }
+            
+            .commander-info h3 {
+                font-size: 7pt !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .commander-info p {
+                font-size: 6pt !important;
+                margin-bottom: 1px !important;
+            }
+            
+            .signature-box {
+                min-height: 30px !important;
+                border: 1px solid #000 !important;
+                background: white !important;
+            }
+            
+            .signature-box canvas {
+                height: 30px !important;
+                width: 100% !important;
+            }
+            
+            /* Hide all interactive elements */
+            .action-buttons,
+            .form-selection,
+            .document-storage,
+            .user-info,
+            .mobile-link,
+            .signature-controls,
+            .btn {
+                display: none !important;
+            }
+            
+            /* Ensure single page */
+            .form-content {
+                page-break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">المملكة العربية السعودية</div>
+                <div class="ministry">وزارة الداخلية</div>
+            </div>
+            <div class="header-right">
+                <div class="kingdom">المملكة العربية السعودية</div>
+                <div class="ministry">وزارة الداخلية</div>
+            </div>
+        </div>
+
+        <!-- Form Title -->
+        <div class="form-title">نموذج تأخير استلام أو تسليم</div>
+        
+        <!-- Form Selection -->
+        <div class="form-selection">
+            <div class="form-option active" data-form="delay">
+                <h3>نموذج تأخير استلام أو تسليم</h3>
+                <p>نموذج لتوثيق تأخير في استلام أو تسليم المهام</p>
+            </div>
+            <div class="form-option" data-form="absence">
+                <h3>نموذج غياب أو تأخير يوم كامل</h3>
+                <p>نموذج لتوثيق الغياب أو التأخير ليوم كامل</p>
+            </div>
+            <div class="form-option" data-form="other">
+                <h3>نموذج آخر</h3>
+                <p>نموذج إضافي للاستخدام العام</p>
+            </div>
+        </div>
+
+        <!-- Document Storage Section -->
+        <div class="document-storage">
+            <h3>المستندات المحفوظة</h3>
+            <div class="storage-controls">
+                <button type="button" class="btn btn-info" id="viewStoredDocs">عرض المستندات المحفوظة</button>
+                <button type="button" class="btn btn-warning" id="clearStoredDocs">مسح جميع المستندات</button>
+                <button type="button" class="btn btn-success" id="lockSignature">قفل التوقيع</button>
+                <button type="button" class="btn btn-primary" id="unlockSignature">إلغاء قفل التوقيع</button>
+            </div>
+            <div class="stored-documents" id="storedDocuments">
+                <!-- Stored documents will be displayed here -->
+            </div>
+        </div>
+
+        <!-- Form Content -->
+        <div class="form-section">
+            <!-- Delay Form -->
+            <div class="form-content active" id="delayFormContent">
+                <form id="delayForm">
+                <!-- Basic Information -->
+                <div class="info-grid">
+                    <div class="form-group">
+                        <label for="name">الاسم:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="militaryNumber">الرقم العسكري:</label>
+                        <input type="text" id="militaryNumber" name="militaryNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rank">الرتبة:</label>
+                        <select id="rank" name="rank" class="rank-select" required>
+                            <option value="">اختر الرتبة</option>
+                            <option value="جندي">جندي</option>
+                            <option value="جندي أول">جندي أول</option>
+                            <option value="عريف">عريف</option>
+                            <option value="وكيل رقيب">وكيل رقيب</option>
+                            <option value="رقيب">رقيب</option>
+                            <option value="رقيب أول">رقيب أول</option>
+                            <option value="رئيس رقباء">رئيس رقباء</option>
+                            <option value="ملازم">ملازم</option>
+                            <option value="ملازم أول">ملازم أول</option>
+                            <option value="نقيب">نقيب</option>
+                            <option value="رائد">رائد</option>
+                            <option value="مقدم">مقدم</option>
+                            <option value="عقيد">عقيد</option>
+                            <option value="عميد">عميد</option>
+                            <option value="لواء">لواء</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">الوحدة:</label>
+                        <input type="text" id="unit" name="unit" value="منسوبي قسم العمليات" required>
+                    </div>
+                </div>
+
+                <!-- Delay Reason -->
+                <div class="form-group">
+                    <label for="delayReason">ما سبب تأخيرك عن الاستلام أو التسليم؟</label>
+                    <textarea id="delayReason" name="delayReason" required></textarea>
+                </div>
+
+                <!-- Evidence -->
+                <div class="form-group">
+                    <label for="evidence">هل لديك ما يثبت صحة الأقوال؟</label>
+                    <textarea id="evidence" name="evidence" required></textarea>
+                </div>
+
+                <!-- Commitment -->
+                <div class="form-group">
+                    <label for="commitment">هل تتعهد بعدم التكرار مرة أخرى؟</label>
+                    <textarea id="commitment" name="commitment" required></textarea>
+                </div>
+
+                <!-- Declaration -->
+                <div class="declaration">
+                    <h3>الإقرار</h3>
+                    <p>أتعهد أنا المذكور بياناتي أعلاه بعدم تكرار التأخير عن الاستلام أو التسليم مستقبلاً، وأن جميع المعلومات الواردة أعلاه صحيحة وتحت مسؤوليتي الكاملة.</p>
+                    <div class="form-group">
+                        <label for="additionalInfo">معلومات إضافية (اختياري):</label>
+                        <textarea id="additionalInfo" name="additionalInfo"></textarea>
+                    </div>
+                </div>
+
+                    <!-- Signature Section -->
+                    <div class="signature-section">
+                        <div>
+                            <h3>التوقيع</h3>
+                            <div class="signature-box" id="signatureBox">
+                                <div class="canvas-container">
+                                    <canvas id="signatureCanvas" width="300" height="100"></canvas>
+                                </div>
+                            </div>
+                            <div class="signature-controls">
+                                <button type="button" id="clearSignature">مسح التوقيع</button>
+                                <button type="button" id="saveSignature">حفظ التوقيع</button>
+                                <button type="button" id="openUnifiedSignature">التوقيع الموحد</button>
+                            </div>
+                        </div>
+                    <div>
+                        <h3>بيانات القائد</h3>
+                        <div class="commander-info">
+                            <p><strong>الاسم:</strong> عبدالله الزهراني</p>
+                            <p><strong>الرتبة:</strong> مقدم</p>
+                            <p><strong>المنصب:</strong> قائد فرقة N3</p>
+                            <p><strong>الوحدة:</strong> قسم العمليات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" id="saveBtn">حفظ النموذج</button>
+                    <button type="button" class="btn btn-success" id="loadBtn">تحميل النموذج</button>
+                    <button type="button" class="btn btn-info" id="printBtn">طباعة النموذج</button>
+                    <button type="button" class="btn btn-warning" id="shareBtn">مشاركة النموذج</button>
+                    <button type="button" class="btn btn-primary" id="newBtn">نموذج جديد</button>
+                </div>
+                </form>
+            </div>
+
+            <!-- Absence Form -->
+            <div class="form-content" id="absenceFormContent">
+                <form id="absenceForm">
+                    <!-- Basic Information -->
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label for="absenceName">الاسم:</label>
+                            <input type="text" id="absenceName" name="absenceName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="absenceRank">الرتبة:</label>
+                            <select id="absenceRank" name="absenceRank" class="rank-select" required>
+                                <option value="">اختر الرتبة</option>
+                                <option value="جندي">جندي</option>
+                                <option value="جندي أول">جندي أول</option>
+                                <option value="عريف">عريف</option>
+                                <option value="وكيل رقيب">وكيل رقيب</option>
+                                <option value="رقيب">رقيب</option>
+                                <option value="رقيب أول">رقيب أول</option>
+                                <option value="رئيس رقباء">رئيس رقباء</option>
+                                <option value="ملازم">ملازم</option>
+                                <option value="ملازم أول">ملازم أول</option>
+                                <option value="نقيب">نقيب</option>
+                                <option value="رائد">رائد</option>
+                                <option value="مقدم">مقدم</option>
+                                <option value="عقيد">عقيد</option>
+                                <option value="عميد">عميد</option>
+                                <option value="لواء">لواء</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="absenceMilitaryNumber">الرقم العسكري:</label>
+                            <input type="text" id="absenceMilitaryNumber" name="absenceMilitaryNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="absenceUnit">الوحدة:</label>
+                            <input type="text" id="absenceUnit" name="absenceUnit" value="منسوبي قسم العمليات" required>
+                        </div>
+                    </div>
+
+                    <!-- Reason for Absence/Delay -->
+                    <div class="form-group">
+                        <label for="absenceReason">ما سبب غيابك / تأخيرك عن الدوام ليوم كامل؟</label>
+                        <textarea id="absenceReason" name="absenceReason" required></textarea>
+                    </div>
+
+                    <!-- Supporting Documents -->
+                    <div class="form-group">
+                        <label for="absenceSupport">هل لديك مايثبت صحة اقوالك؟</label>
+                        <textarea id="absenceSupport" name="absenceSupport" required></textarea>
+                    </div>
+
+                    <!-- Pledge Against Repetition -->
+                    <div class="form-group">
+                        <label for="absencePledge">هل تتعهد بعدم تكرار الغياب أو التأخير مرة أخرى؟</label>
+                        <textarea id="absencePledge" name="absencePledge" required></textarea>
+                    </div>
+
+                    <!-- Declaration -->
+                    <div class="declaration">
+                        <h3>إقرار</h3>
+                        <p>أتعهد أنا المذكور بياناتي أعلاه بعدم تكرار الغياب أو التأخير عن العمل مستقبلاً، وأن جميع المعلومات الواردة أعلاه صحيحة وتعد مسؤوليتي الكاملة.</p>
+                        <div class="form-group">
+                            <label for="absenceAdditional">معلومات إضافية (اختياري):</label>
+                            <textarea id="absenceAdditional" name="absenceAdditional"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Signature Section -->
+                    <div class="signature-section">
+                        <div>
+                            <h3>التوقيع</h3>
+                            <div class="signature-box" id="absenceSignatureBox">
+                                <div class="canvas-container">
+                                    <canvas id="absenceSignatureCanvas" width="300" height="100"></canvas>
+                                </div>
+                            </div>
+                            <div class="signature-controls">
+                                <button type="button" id="clearAbsenceSignature">مسح التوقيع</button>
+                                <button type="button" id="saveAbsenceSignature">حفظ التوقيع</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>بيانات القائد</h3>
+                            <div class="commander-info">
+                                <p><strong>الاسم:</strong> عبدالله الزهراني</p>
+                                <p><strong>الرتبة:</strong> مقدم</p>
+                                <p><strong>المنصب:</strong> قائد فرقة N3</p>
+                                <p><strong>الوحدة:</strong> قسم العمليات</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-primary" id="saveAbsenceBtn">حفظ النموذج</button>
+                        <button type="button" class="btn btn-success" id="loadAbsenceBtn">تحميل النموذج</button>
+                        <button type="button" class="btn btn-info" id="printAbsenceBtn">طباعة النموذج</button>
+                        <button type="button" class="btn btn-warning" id="shareAbsenceBtn">مشاركة النموذج</button>
+                        <button type="button" class="btn btn-primary" id="newAbsenceBtn">نموذج جديد</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Other Form -->
+            <div class="form-content" id="otherFormContent">
+                <form id="otherForm">
+                    <!-- Basic Information -->
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label for="otherName">الاسم:</label>
+                            <input type="text" id="otherName" name="otherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="otherNumber">الرقم:</label>
+                            <input type="text" id="otherNumber" name="otherNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="otherTitle">الرتبة:</label>
+                            <select id="otherTitle" name="otherTitle" class="rank-select" required>
+                                <option value="">اختر الرتبة</option>
+                                <option value="جندي">جندي</option>
+                                <option value="جندي أول">جندي أول</option>
+                                <option value="عريف">عريف</option>
+                                <option value="وكيل رقيب">وكيل رقيب</option>
+                                <option value="رقيب">رقيب</option>
+                                <option value="رقيب أول">رقيب أول</option>
+                                <option value="رئيس رقباء">رئيس رقباء</option>
+                                <option value="ملازم">ملازم</option>
+                                <option value="ملازم أول">ملازم أول</option>
+                                <option value="نقيب">نقيب</option>
+                                <option value="رائد">رائد</option>
+                                <option value="مقدم">مقدم</option>
+                                <option value="عقيد">عقيد</option>
+                                <option value="عميد">عميد</option>
+                                <option value="لواء">لواء</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="otherDepartment">القسم:</label>
+                            <input type="text" id="otherDepartment" name="otherDepartment" required>
+                        </div>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="form-group">
+                        <label for="otherSubject">الموضوع:</label>
+                        <input type="text" id="otherSubject" name="otherSubject" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="otherDescription">الوصف:</label>
+                        <textarea id="otherDescription" name="otherDescription" required></textarea>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label for="otherAdditional">معلومات إضافية:</label>
+                        <textarea id="otherAdditional" name="otherAdditional"></textarea>
+                    </div>
+
+                    <!-- Signature Section -->
+                    <div class="signature-section">
+                        <div>
+                            <h3>التوقيع</h3>
+                            <div class="signature-box" id="otherSignatureBox">
+                                <div class="canvas-container">
+                                    <canvas id="otherSignatureCanvas" width="300" height="100"></canvas>
+                                </div>
+                            </div>
+                            <div class="signature-controls">
+                                <button type="button" id="clearOtherSignature">مسح التوقيع</button>
+                                <button type="button" id="saveOtherSignature">حفظ التوقيع</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>بيانات المسؤول</h3>
+                            <div class="commander-info">
+                                <p><strong>الاسم:</strong> عبدالله الزهراني</p>
+                                <p><strong>الرتبة:</strong> مقدم</p>
+                                <p><strong>المنصب:</strong> قائد فرقة N3</p>
+                                <p><strong>الوحدة:</strong> قسم العمليات</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-primary" id="saveOtherBtn">حفظ النموذج</button>
+                        <button type="button" class="btn btn-success" id="loadOtherBtn">تحميل النموذج</button>
+                        <button type="button" class="btn btn-info" id="printOtherBtn">طباعة النموذج</button>
+                        <button type="button" class="btn btn-warning" id="shareOtherBtn">مشاركة النموذج</button>
+                        <button type="button" class="btn btn-primary" id="newOtherBtn">نموذج جديد</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            المملكة العربية السعودية - وزارة الداخلية
+        </div>
+    </div>
+
+    <!-- Hidden file input for loading -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- Unified Signature Modal -->
+    <div class="signature-overlay" id="signatureOverlay"></div>
+    <div class="unified-signature" id="unifiedSignature">
+        <h3>التوقيع الموحد</h3>
+        <canvas id="unifiedSignatureCanvas" width="350" height="150"></canvas>
+        <div class="signature-controls">
+            <button type="button" id="clearUnifiedSignature">مسح التوقيع</button>
+            <button type="button" id="saveUnifiedSignature">حفظ التوقيع</button>
+            <button type="button" id="closeUnifiedSignature">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Mobile Link -->
+    <a href="#" class="mobile-link" id="mobileLink" title="نسخة الجوال - اضغط للفتح">
+        📱
+    </a>
+
+    <!-- Login System -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container">
+            <h2>نظام إدارة النماذج</h2>
+            <div class="login-form">
+                <input type="text" id="username" placeholder="اسم المستخدم" required>
+                <input type="password" id="password" placeholder="كلمة المرور" required>
+                <button class="login-btn" id="loginBtn">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="user-info" id="userInfo" style="display: none;">
+        <span id="userName"></span>
+        <a href="dashboard.html" class="manage-users-btn" id="dashboardBtn">لوحة التحكم</a>
+        <a href="users.html" class="manage-users-btn" id="manageUsersBtn">إدارة المستخدمين</a>
+        <button class="logout-btn" id="logoutBtn">خروج</button>
+    </div>
+
+    <!-- Document Viewer Panel -->
+    <div class="document-viewer-panel" id="documentViewerPanel">
+        <div class="panel-header">
+            <h3>معاينة المستند</h3>
+            <button class="close-panel" id="closeDocumentViewer">×</button>
+        </div>
+        <div class="panel-content">
+            <div class="document-preview" id="documentPreview">
+                <!-- Document content will be displayed here -->
+            </div>
+            <div class="document-actions">
+                <button class="btn btn-primary" id="printDocumentBtn">طباعة</button>
+                <button class="btn btn-success" id="downloadDocumentBtn">تحميل PDF</button>
+                <button class="btn btn-secondary" id="closeViewerBtn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Panel -->
+    <div class="user-management-panel" id="userManagementPanel">
+        <div class="panel-header">
+            <h3>إدارة المستخدمين</h3>
+            <button class="close-panel" id="closeUserManagement">×</button>
+        </div>
+        <div class="panel-content">
+            <div class="add-user-section">
+                <h4>إضافة مستخدم جديد</h4>
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label for="newUsername">اسم المستخدم:</label>
+                        <input type="text" id="newUsername" name="newUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">كلمة المرور:</label>
+                        <input type="password" id="newPassword" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newUserRole">الصلاحية:</label>
+                        <select id="newUserRole" name="newUserRole" required>
+                            <option value="">اختر الصلاحية</option>
+                            <option value="admin">مدير</option>
+                            <option value="user">مستخدم</option>
+                        </select>
+                    </div>
+                    <div class="permissions-section">
+                        <h5>الصلاحيات:</h5>
+                        <div class="permission-checkboxes">
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permCreate" name="permissions" value="create" checked>
+                                    إنشاء النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permEdit" name="permissions" value="edit">
+                                    تعديل النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permDelete" name="permissions" value="delete">
+                                    حذف النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permPrint" name="permissions" value="print" checked>
+                                    طباعة النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permSignature" name="permissions" value="signature" checked>
+                                    التوقيع
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permDocuments" name="permissions" value="documents">
+                                    إدارة المستندات
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="permManageUsers" name="permissions" value="manageUsers">
+                                    إدارة المستخدمين
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة مستخدم</button>
+                </form>
+            </div>
+            <div class="users-list-section">
+                <h4>قائمة المستخدمين</h4>
+                <div class="users-list" id="usersList">
+                    <!-- Users will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permissions Panel -->
+    <div class="permissions-panel" id="permissionsPanel">
+        <h3>إدارة الصلاحيات</h3>
+        <div class="permission-item">
+            <label>إنشاء النماذج</label>
+            <input type="checkbox" id="permissionCreate" checked>
+        </div>
+        <div class="permission-item">
+            <label>تعديل النماذج</label>
+            <input type="checkbox" id="permissionEdit" checked>
+        </div>
+        <div class="permission-item">
+            <label>حذف النماذج</label>
+            <input type="checkbox" id="permissionDelete">
+        </div>
+        <div class="permission-item">
+            <label>طباعة النماذج</label>
+            <input type="checkbox" id="permissionPrint" checked>
+        </div>
+        <div class="permission-item">
+            <label>إدارة التوقيع</label>
+            <input type="checkbox" id="permissionSignature" checked>
+        </div>
+        <div class="permission-item">
+            <label>إدارة المستندات</label>
+            <input type="checkbox" id="permissionDocuments" checked>
+        </div>
+        <button class="save-permissions-btn" id="savePermissionsBtn">حفظ الصلاحيات</button>
+    </div>
+
+    <script>
+        // Global variables
+        let isDrawing = false;
+        let signatureData = null;
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            initializeSignatureCanvas();
+            initializeOtherSignatureCanvas();
+            initializeAbsenceSignatureCanvas();
+            initializeUnifiedSignatureCanvas();
+            setupEventListeners();
+            loadFromLocalStorage();
+            loadStoredDocuments();
+            checkSignatureLock();
+            
+            // Apply unified signature after everything is loaded
+            setTimeout(() => {
+                applyUnifiedSignature();
+            }, 2000);
+            
+            // Initialize users list if admin
+            if (currentUser && currentUser.role === 'admin') {
+                loadUsersList();
+            }
+        });
+
+        // Initialize signature canvas
+        function initializeSignatureCanvas() {
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas properties
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        // Initialize other signature canvas
+        function initializeOtherSignatureCanvas() {
+            const canvas = document.getElementById('otherSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas properties
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startOtherDrawing);
+            canvas.addEventListener('mousemove', drawOther);
+            canvas.addEventListener('mouseup', stopOtherDrawing);
+            canvas.addEventListener('mouseout', stopOtherDrawing);
+
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleOtherTouch);
+            canvas.addEventListener('touchmove', handleOtherTouch);
+            canvas.addEventListener('touchend', stopOtherDrawing);
+        }
+
+        // Initialize absence signature canvas
+        function initializeAbsenceSignatureCanvas() {
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas properties
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startAbsenceDrawing);
+            canvas.addEventListener('mousemove', drawAbsence);
+            canvas.addEventListener('mouseup', stopAbsenceDrawing);
+            canvas.addEventListener('mouseout', stopAbsenceDrawing);
+
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleAbsenceTouch);
+            canvas.addEventListener('touchmove', handleAbsenceTouch);
+            canvas.addEventListener('touchend', stopAbsenceDrawing);
+        }
+
+        // Initialize unified signature canvas
+        function initializeUnifiedSignatureCanvas() {
+            const canvas = document.getElementById('unifiedSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas properties
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Mouse events
+            canvas.addEventListener('mousedown', startUnifiedDrawing);
+            canvas.addEventListener('mousemove', drawUnified);
+            canvas.addEventListener('mouseup', stopUnifiedDrawing);
+            canvas.addEventListener('mouseout', stopUnifiedDrawing);
+
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleUnifiedTouch);
+            canvas.addEventListener('touchmove', handleUnifiedTouch);
+            canvas.addEventListener('touchend', stopUnifiedDrawing);
+        }
+
+        // Touch handling
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            document.getElementById('signatureCanvas').dispatchEvent(mouseEvent);
+        }
+
+        // Other touch handling
+        function handleOtherTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            document.getElementById('otherSignatureCanvas').dispatchEvent(mouseEvent);
+        }
+
+        // Absence touch handling
+        function handleAbsenceTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            document.getElementById('absenceSignatureCanvas').dispatchEvent(mouseEvent);
+        }
+
+        // Unified touch handling
+        function handleUnifiedTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            document.getElementById('unifiedSignatureCanvas').dispatchEvent(mouseEvent);
+        }
+
+        // Drawing functions
+        function startDrawing(e) {
+            isDrawing = true;
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        // Other drawing functions
+        function startOtherDrawing(e) {
+            isDrawing = true;
+            const canvas = document.getElementById('otherSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function drawOther(e) {
+            if (!isDrawing) return;
+            const canvas = document.getElementById('otherSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        function stopOtherDrawing() {
+            isDrawing = false;
+        }
+
+        // Absence drawing functions
+        function startAbsenceDrawing(e) {
+            isDrawing = true;
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function drawAbsence(e) {
+            if (!isDrawing) return;
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        function stopAbsenceDrawing() {
+            isDrawing = false;
+        }
+
+        // Unified drawing functions
+        function startUnifiedDrawing(e) {
+            isDrawing = true;
+            const canvas = document.getElementById('unifiedSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function drawUnified(e) {
+            if (!isDrawing) return;
+            const canvas = document.getElementById('unifiedSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        function stopUnifiedDrawing() {
+            isDrawing = false;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Form selection
+            document.querySelectorAll('.form-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const formType = this.getAttribute('data-form');
+                    switchForm(formType);
+                });
+            });
+
+            // Form buttons
+            document.getElementById('saveBtn').addEventListener('click', saveForm);
+            document.getElementById('loadBtn').addEventListener('click', loadForm);
+            document.getElementById('printBtn').addEventListener('click', printForm);
+            document.getElementById('shareBtn').addEventListener('click', shareForm);
+            document.getElementById('newBtn').addEventListener('click', newForm);
+
+            // Absence form buttons
+            document.getElementById('saveAbsenceBtn').addEventListener('click', saveAbsenceForm);
+            document.getElementById('loadAbsenceBtn').addEventListener('click', loadAbsenceForm);
+            document.getElementById('printAbsenceBtn').addEventListener('click', printAbsenceForm);
+            document.getElementById('shareAbsenceBtn').addEventListener('click', shareAbsenceForm);
+            document.getElementById('newAbsenceBtn').addEventListener('click', newAbsenceForm);
+
+            // Other form buttons
+            document.getElementById('saveOtherBtn').addEventListener('click', saveOtherForm);
+            document.getElementById('loadOtherBtn').addEventListener('click', loadOtherForm);
+            document.getElementById('printOtherBtn').addEventListener('click', printOtherForm);
+            document.getElementById('shareOtherBtn').addEventListener('click', shareOtherForm);
+            document.getElementById('newOtherBtn').addEventListener('click', newOtherForm);
+
+            // Signature controls
+            document.getElementById('clearSignature').addEventListener('click', clearSignature);
+            document.getElementById('saveSignature').addEventListener('click', saveSignature);
+            document.getElementById('openUnifiedSignature').addEventListener('click', openUnifiedSignature);
+
+            // Absence signature controls
+            document.getElementById('clearAbsenceSignature').addEventListener('click', clearAbsenceSignature);
+            document.getElementById('saveAbsenceSignature').addEventListener('click', saveAbsenceSignature);
+
+            // Other signature controls
+            document.getElementById('clearOtherSignature').addEventListener('click', clearOtherSignature);
+            document.getElementById('saveOtherSignature').addEventListener('click', saveOtherSignature);
+
+            // Unified signature controls
+            document.getElementById('clearUnifiedSignature').addEventListener('click', clearUnifiedSignature);
+            document.getElementById('saveUnifiedSignature').addEventListener('click', saveUnifiedSignature);
+            document.getElementById('closeUnifiedSignature').addEventListener('click', closeUnifiedSignature);
+
+            // Document storage controls
+            document.getElementById('viewStoredDocs').addEventListener('click', toggleStoredDocuments);
+            document.getElementById('clearStoredDocs').addEventListener('click', clearStoredDocuments);
+            document.getElementById('lockSignature').addEventListener('click', lockSignature);
+            document.getElementById('unlockSignature').addEventListener('click', unlockSignature);
+
+            // Mobile link
+            document.getElementById('mobileLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Check if already on mobile
+                if (isMobileDevice()) {
+                    // If already on mobile, just add mobile parameter to current URL
+                    const currentUrl = new URL(window.location.href);
+                    currentUrl.searchParams.set('mobile', 'true');
+                    window.location.href = currentUrl.toString();
+                } else {
+                    // If on desktop, try multiple methods to open mobile version
+                    try {
+                openMobileVersion();
+                    } catch (error) {
+                        // Fallback to alternative method
+                        openMobileVersionAlternative();
+                    }
+                }
+            });
+
+            // Add touch event for better mobile support
+            document.getElementById('mobileLink').addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+            });
+
+            document.getElementById('mobileLink').addEventListener('touchend', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(1)';
+                // Trigger click after touch
+                setTimeout(() => {
+                    this.click();
+                }, 100);
+            });
+
+            // Add context menu prevention for mobile
+            document.getElementById('mobileLink').addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+
+            // Login system
+            document.getElementById('loginBtn').addEventListener('click', handleLogin);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            document.getElementById('savePermissionsBtn').addEventListener('click', savePermissions);
+
+            // Enter key for login
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+
+            // File input
+            document.getElementById('fileInput').addEventListener('change', handleFileLoad);
+
+            // Auto-save on form change
+            const form = document.getElementById('delayForm');
+            form.addEventListener('input', autoSave);
+
+            const absenceForm = document.getElementById('absenceForm');
+            absenceForm.addEventListener('input', autoSaveAbsence);
+
+            const otherForm = document.getElementById('otherForm');
+            otherForm.addEventListener('input', autoSaveOther);
+        }
+
+        // Auto-save function - disabled to clear data on page refresh
+        function autoSave() {
+            // Auto-save disabled - data will be cleared on page refresh
+        }
+
+        // Load from local storage - disabled to clear data on page refresh
+        function loadFromLocalStorage() {
+            // Auto-load disabled - data will be cleared on page refresh
+        }
+
+        // Get form data
+        function getFormData() {
+            const activeForm = document.querySelector('.form-content.active');
+            let form, canvas;
+            
+            if (activeForm.id === 'delayFormContent') {
+                form = document.getElementById('delayForm');
+                canvas = document.getElementById('signatureCanvas');
+            } else if (activeForm.id === 'absenceFormContent') {
+                form = document.getElementById('absenceForm');
+                canvas = document.getElementById('absenceSignatureCanvas');
+            } else if (activeForm.id === 'otherFormContent') {
+                form = document.getElementById('otherForm');
+                canvas = document.getElementById('otherSignatureCanvas');
+            }
+            
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // Add signature data
+            if (canvas) {
+                data.signature = canvas.toDataURL();
+            }
+            
+            return data;
+        }
+
+        // Populate form with data
+        function populateForm(data) {
+            Object.keys(data).forEach(key => {
+                const element = document.getElementById(key);
+                if (element && key !== 'signature') {
+                    element.value = data[key];
+                }
+            });
+            
+            // Load signature
+            if (data.signature) {
+                const activeForm = document.querySelector('.form-content.active');
+                let canvas;
+                
+                if (activeForm.id === 'delayFormContent') {
+                    canvas = document.getElementById('signatureCanvas');
+                } else if (activeForm.id === 'absenceFormContent') {
+                    canvas = document.getElementById('absenceSignatureCanvas');
+                } else if (activeForm.id === 'otherFormContent') {
+                    canvas = document.getElementById('otherSignatureCanvas');
+                }
+                
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+                    img.onload = function() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0);
+                    };
+                    img.src = data.signature;
+                }
+            }
+        }
+
+        // Save form
+        function saveForm() {
+            const formData = getFormData();
+            const activeForm = document.querySelector('.form-content.active');
+            let formType, formName;
+            
+            if (activeForm.id === 'delayFormContent') {
+                formType = 'delay';
+                formName = `نموذج تأخير - ${formData.name || 'غير محدد'}`;
+            } else if (activeForm.id === 'absenceFormContent') {
+                formType = 'absence';
+                formName = `نموذج غياب - ${formData.absenceName || 'غير محدد'}`;
+            } else if (activeForm.id === 'otherFormContent') {
+                formType = 'other';
+                formName = `نموذج آخر - ${formData.otherName || 'غير محدد'}`;
+            }
+            
+            // Save as PDF only
+            saveAsPDF(formType, formData);
+            
+            // Also save to localStorage
+            localStorage.setItem(`${formType}Form_autoSave`, JSON.stringify(formData));
+            
+            // Store in document storage
+            storeDocument(formName, formType, formData);
+            
+            alert('تم حفظ النموذج بنجاح!');
+        }
+
+        // Load form - removed JSON loading
+        function loadForm() {
+            alert('تم إزالة ميزة تحميل ملفات JSON. يرجى استخدام المستندات المحفوظة.');
+        }
+
+        // Handle file load
+        function handleFileLoad(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const formData = JSON.parse(e.target.result);
+                    populateForm(formData);
+                    alert('تم تحميل النموذج بنجاح!');
+                } catch (error) {
+                    alert('خطأ في تحميل الملف. تأكد من أن الملف صحيح.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Print form
+        function printForm() {
+            window.print();
+        }
+
+        // Share form
+        function shareForm() {
+            const formData = getFormData();
+            const dataStr = JSON.stringify(formData, null, 2);
+            
+            if (navigator.share) {
+                const blob = new Blob([dataStr], {type: 'application/json'});
+                const file = new File([blob], `نموذج_تأخير_${formData.name || 'غير_محدد'}.json`, {type: 'application/json'});
+                navigator.share({
+                    title: 'نموذج تأخير استلام أو تسليم',
+                    text: 'نموذج تأخير استلام أو تسليم - المملكة العربية السعودية',
+                    files: [file]
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(dataStr).then(() => {
+                    alert('تم نسخ بيانات النموذج إلى الحافظة. يمكنك مشاركتها الآن.');
+                }).catch(() => {
+                    alert('لا يمكن نسخ البيانات تلقائياً. يرجى نسخ البيانات يدوياً من الملف المحفوظ.');
+                });
+            }
+        }
+
+        // New form
+        function newForm() {
+            if (confirm('هل أنت متأكد من إنشاء نموذج جديد؟ سيتم مسح جميع البيانات الحالية.')) {
+                document.getElementById('delayForm').reset();
+                clearSignature();
+                localStorage.removeItem('delayForm_autoSave');
+                alert('تم إنشاء نموذج جديد.');
+            }
+        }
+
+        // Clear signature
+        function clearSignature() {
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Save signature
+        function saveSignature() {
+            const canvas = document.getElementById('signatureCanvas');
+            signatureData = canvas.toDataURL();
+            alert('تم حفظ التوقيع.');
+        }
+
+        // Form validation
+        function validateForm() {
+            const requiredFields = ['name', 'militaryNumber', 'rank', 'unit', 'delayReason', 'evidence', 'commitment'];
+            const missingFields = [];
+            
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    missingFields.push(element.previousElementSibling.textContent);
+                }
+            });
+            
+            if (missingFields.length > 0) {
+                alert('يرجى ملء جميع الحقول المطلوبة:\n' + missingFields.join('\n'));
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Add validation to save function
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            if (validateForm()) {
+                saveForm();
+            }
+        });
+
+        // Form switching
+        function switchForm(formType) {
+            // Update active option
+            document.querySelectorAll('.form-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`[data-form="${formType}"]`).classList.add('active');
+
+            // Show/hide form content
+            document.querySelectorAll('.form-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${formType}FormContent`).classList.add('active');
+
+            // Update form title
+            const title = document.querySelector('.form-title');
+            if (formType === 'delay') {
+                title.textContent = 'نموذج تأخير استلام أو تسليم';
+            } else if (formType === 'absence') {
+                title.textContent = 'نموذج غياب أو تأخير يوم كامل';
+            } else {
+                title.textContent = 'نموذج آخر';
+            }
+        }
+
+        // Other form functions
+        function saveOtherForm() {
+            const formData = getOtherFormData();
+            
+            // Save as PDF only
+            saveAsPDF('other', formData);
+            
+            localStorage.setItem('otherForm_autoSave', JSON.stringify(formData));
+            
+            // Store in document storage
+            storeDocument(`نموذج آخر - ${formData.otherName || 'غير محدد'}`, 'other', formData);
+            
+            alert('تم حفظ النموذج بنجاح!');
+        }
+
+        function getOtherFormData() {
+            const form = document.getElementById('otherForm');
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            const canvas = document.getElementById('otherSignatureCanvas');
+            data.signature = canvas.toDataURL();
+            
+            return data;
+        }
+
+        function loadOtherForm() {
+            alert('تم إزالة ميزة تحميل ملفات JSON. يرجى استخدام المستندات المحفوظة.');
+        }
+
+        function printOtherForm() {
+            window.print();
+        }
+
+        function shareOtherForm() {
+            const formData = getOtherFormData();
+            const dataStr = JSON.stringify(formData, null, 2);
+            
+            if (navigator.share) {
+                const blob = new Blob([dataStr], {type: 'application/json'});
+                const file = new File([blob], `نموذج_آخر_${formData.otherName || 'غير_محدد'}.json`, {type: 'application/json'});
+                navigator.share({
+                    title: 'نموذج آخر',
+                    text: 'نموذج آخر - المملكة العربية السعودية',
+                    files: [file]
+                });
+            } else {
+                navigator.clipboard.writeText(dataStr).then(() => {
+                    alert('تم نسخ بيانات النموذج إلى الحافظة.');
+                });
+            }
+        }
+
+        function newOtherForm() {
+            if (confirm('هل أنت متأكد من إنشاء نموذج جديد؟')) {
+                document.getElementById('otherForm').reset();
+                clearOtherSignature();
+                localStorage.removeItem('otherForm_autoSave');
+                alert('تم إنشاء نموذج جديد.');
+            }
+        }
+
+        function clearOtherSignature() {
+            const canvas = document.getElementById('otherSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveOtherSignature() {
+            const canvas = document.getElementById('otherSignatureCanvas');
+            signatureData = canvas.toDataURL();
+            alert('تم حفظ التوقيع.');
+        }
+
+        function autoSaveOther() {
+            // Auto-save disabled - data will be cleared on page refresh
+        }
+
+        // Signature locking functions
+        function lockSignature() {
+            const canvases = ['signatureCanvas', 'absenceSignatureCanvas', 'otherSignatureCanvas', 'unifiedSignatureCanvas'];
+            canvases.forEach(canvasId => {
+                const canvas = document.getElementById(canvasId);
+                if (canvas) {
+                    canvas.classList.add('signature-locked');
+                    canvas.style.pointerEvents = 'none';
+                }
+            });
+            localStorage.setItem('signatureLocked', 'true');
+            alert('تم قفل التوقيع بنجاح!');
+        }
+
+        function unlockSignature() {
+            const canvases = ['signatureCanvas', 'absenceSignatureCanvas', 'otherSignatureCanvas', 'unifiedSignatureCanvas'];
+            canvases.forEach(canvasId => {
+                const canvas = document.getElementById(canvasId);
+                if (canvas) {
+                    canvas.classList.remove('signature-locked');
+                    canvas.style.pointerEvents = 'auto';
+                }
+            });
+            localStorage.removeItem('signatureLocked');
+            alert('تم إلغاء قفل التوقيع!');
+        }
+
+        // Check signature lock status on load
+        function checkSignatureLock() {
+            const isLocked = localStorage.getItem('signatureLocked') === 'true';
+            if (isLocked) {
+                const canvases = ['signatureCanvas', 'absenceSignatureCanvas', 'otherSignatureCanvas', 'unifiedSignatureCanvas'];
+                canvases.forEach(canvasId => {
+                    const canvas = document.getElementById(canvasId);
+                    if (canvas) {
+                        canvas.classList.add('signature-locked');
+                        canvas.style.pointerEvents = 'none';
+                    }
+                });
+            }
+        }
+
+        // Mobile device detection
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                   window.innerWidth <= 768 || 
+                   ('ontouchstart' in window) || 
+                   (navigator.maxTouchPoints > 0);
+        }
+
+        // Mobile version
+        function openMobileVersion() {
+            const mobileUrl = window.location.href + '?mobile=true';
+            
+            // Try multiple methods to ensure compatibility with all mobile browsers
+            try {
+                // Method 1: Try window.open with _blank
+                const newWindow = window.open(mobileUrl, '_blank');
+                
+                // Check if popup was blocked
+                if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+                    // Method 2: Try location.href (fallback for blocked popups)
+                    window.location.href = mobileUrl;
+                }
+            } catch (error) {
+                // Method 3: Try location.assign as final fallback
+                try {
+                    window.location.assign(mobileUrl);
+                } catch (fallbackError) {
+                    // Method 4: Direct location change
+                    window.location = mobileUrl;
+                }
+            }
+        }
+
+        // Login System Functions
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isLoggedIn = true;
+                showMainInterface();
+            } else {
+                showLoginInterface();
+            }
+        }
+
+        function showLoginInterface() {
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('permissionsPanel').classList.remove('show');
+            hideMainContent();
+        }
+
+        function showMainInterface() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser.username;
+            showMainContent();
+            applyUserPermissions();
+            loadUsersList();
+        }
+
+        function hideMainContent() {
+            document.querySelector('.container').style.display = 'none';
+        }
+
+        function showMainContent() {
+            document.querySelector('.container').style.display = 'block';
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Check default admin
+            if (username === 'admin' && password === '1126754280') {
+                currentUser = {
+                    username: 'admin',
+                    role: 'admin',
+                    permissions: {
+                    create: true,
+                        edit: true,
+                        delete: true,
+                    print: true,
+                    signature: true,
+                        documents: true
+                    }
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showMainInterface();
+                return;
+            }
+
+            // Check other users
+            let users = JSON.parse(localStorage.getItem('systemUsers') || '[]');
+            
+            // If no users in localStorage, initialize with default users
+            if (users.length === 0) {
+                users = [
+                    {
+                        username: 'admin',
+                        password: 'admin123',
+                        role: 'admin',
+                        permissions: {
+                            view: true,
+                            edit: true,
+                            delete: true,
+                            print: true,
+                            signature: true,
+                            documents: true,
+                            manageUsers: true
+                        }
+                    },
+                    {
+                        username: 'user',
+                        password: 'user123',
+                        role: 'user',
+                        permissions: {
+                            view: true,
+                            edit: false,
+                            delete: false,
+                            print: true,
+                            signature: true,
+                            documents: false,
+                            manageUsers: false
+                        }
+                    }
+                ];
+                localStorage.setItem('systemUsers', JSON.stringify(users));
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showMainInterface();
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+            }
+        }
+
+        function handleLogout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                currentUser = null;
+                isLoggedIn = false;
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('delayForm_autoSave');
+                localStorage.removeItem('absenceForm_autoSave');
+                localStorage.removeItem('otherForm_autoSave');
+                showLoginInterface();
+                clearAllForms();
+                alert('تم تسجيل الخروج بنجاح!');
+            }
+        }
+
+        function clearAllForms() {
+            // Clear all form data
+            document.getElementById('delayForm').reset();
+            document.getElementById('absenceForm').reset();
+            document.getElementById('otherForm').reset();
+            
+            // Clear all signatures
+            const canvases = ['signatureCanvas', 'absenceSignatureCanvas', 'otherSignatureCanvas', 'unifiedSignatureCanvas'];
+            canvases.forEach(canvasId => {
+                const canvas = document.getElementById(canvasId);
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            });
+        }
+
+        function applyUserPermissions() {
+            if (!currentUser) return;
+
+            const permissions = currentUser.permissions;
+
+            // Apply permissions to buttons and features
+            const createButtons = document.querySelectorAll('#saveBtn, #saveAbsenceBtn, #saveOtherBtn');
+            const editButtons = document.querySelectorAll('#newBtn, #newAbsenceBtn, #newOtherBtn');
+            const deleteButtons = document.querySelectorAll('#clearStoredDocs, .btn-delete');
+            const printButtons = document.querySelectorAll('#printBtn, #printAbsenceBtn, #printOtherBtn');
+            const signatureButtons = document.querySelectorAll('#openUnifiedSignature, #lockSignature, #unlockSignature');
+            const documentButtons = document.querySelectorAll('#viewStoredDocs');
+
+            createButtons.forEach(btn => {
+                btn.disabled = !permissions.create;
+                btn.style.opacity = permissions.create ? '1' : '0.5';
+            });
+
+            editButtons.forEach(btn => {
+                btn.disabled = !permissions.edit;
+                btn.style.opacity = permissions.edit ? '1' : '0.5';
+            });
+
+            deleteButtons.forEach(btn => {
+                btn.disabled = !permissions.delete;
+                btn.style.opacity = permissions.delete ? '1' : '0.5';
+            });
+
+            printButtons.forEach(btn => {
+                btn.disabled = !permissions.print;
+                btn.style.opacity = permissions.print ? '1' : '0.5';
+            });
+
+            signatureButtons.forEach(btn => {
+                btn.disabled = !permissions.signature;
+                btn.style.opacity = permissions.signature ? '1' : '0.5';
+            });
+
+            documentButtons.forEach(btn => {
+                btn.disabled = !permissions.documents;
+                btn.style.opacity = permissions.documents ? '1' : '0.5';
+            });
+
+            // Show/hide manage users button based on permissions
+            const manageUsersBtn = document.getElementById('manageUsersBtn');
+            if (manageUsersBtn) {
+                manageUsersBtn.style.display = permissions.manageUsers ? 'inline-block' : 'none';
+            }
+
+            // Apply permissions to user management buttons
+            const userDeleteButtons = document.querySelectorAll('.btn-delete');
+            userDeleteButtons.forEach(btn => {
+                if (btn.textContent.includes('حذف')) {
+                    btn.disabled = !permissions.delete;
+                    btn.style.opacity = permissions.delete ? '1' : '0.5';
+                }
+            });
+
+            // Show/hide permissions panel for admin
+            if (currentUser.role === 'admin') {
+                document.getElementById('permissionsPanel').classList.add('show');
+            }
+        }
+
+        function savePermissions() {
+            if (currentUser && currentUser.role === 'admin') {
+                const permissions = {
+                    create: document.getElementById('permissionCreate').checked,
+                    edit: document.getElementById('permissionEdit').checked,
+                    delete: document.getElementById('permissionDelete').checked,
+                    print: document.getElementById('permissionPrint').checked,
+                    signature: document.getElementById('permissionSignature').checked,
+                    documents: document.getElementById('permissionDocuments').checked
+                };
+
+                currentUser.permissions = permissions;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                applyUserPermissions();
+                alert('تم حفظ الصلاحيات بنجاح!');
+            }
+        }
+
+        function addUser() {
+            const username = document.getElementById('newUsername').value.trim();
+            const password = document.getElementById('newPassword').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            
+            if (!username || !password) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.username === username)) {
+                alert('اسم المستخدم موجود بالفعل');
+                return;
+            }
+            
+            const newUser = {
+                username: username,
+                password: password,
+                role: role,
+                permissions: {
+                    create: true,
+                    edit: true,
+                    delete: false,
+                    print: true,
+                    signature: true,
+                    documents: true
+                }
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Clear form
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('newUserRole').value = 'user';
+            
+            loadUsersList();
+            alert('تم إضافة المستخدم بنجاح');
+        }
+
+        function loadUsersList() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const usersList = document.getElementById('usersList');
+            
+            usersList.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <span>${user.username} (${user.role === 'admin' ? 'مدير' : 'مستخدم'})</span>
+                    <button class="delete-user-btn" onclick="deleteUser(${index})">حذف</button>
+                `;
+                usersList.appendChild(userItem);
+            });
+        }
+
+        function deleteUser(index) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                users.splice(index, 1);
+                localStorage.setItem('users', JSON.stringify(users));
+                loadUsersList();
+                alert('تم حذف المستخدم بنجاح');
+            }
+        }
+
+        // Open unified signature modal
+        function openUnifiedSignature() {
+            document.getElementById('signatureOverlay').classList.add('show');
+            document.getElementById('unifiedSignature').classList.add('show');
+        }
+
+        // Absence form functions
+        function saveAbsenceForm() {
+            const formData = getAbsenceFormData();
+            
+            // Save as PDF only
+            saveAsPDF('absence', formData);
+            
+            localStorage.setItem('absenceForm_autoSave', JSON.stringify(formData));
+            
+            // Store in document storage
+            storeDocument(`نموذج غياب - ${formData.absenceName || 'غير محدد'}`, 'absence', formData);
+            
+            alert('تم حفظ النموذج بنجاح!');
+        }
+
+        function getAbsenceFormData() {
+            const form = document.getElementById('absenceForm');
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            data.signature = canvas.toDataURL();
+            
+            return data;
+        }
+
+        function loadAbsenceForm() {
+            alert('تم إزالة ميزة تحميل ملفات JSON. يرجى استخدام المستندات المحفوظة.');
+        }
+
+        function printAbsenceForm() {
+            window.print();
+        }
+
+        function shareAbsenceForm() {
+            const formData = getAbsenceFormData();
+            const dataStr = JSON.stringify(formData, null, 2);
+            
+            if (navigator.share) {
+                const blob = new Blob([dataStr], {type: 'application/json'});
+                const file = new File([blob], `نموذج_غياب_${formData.absenceName || 'غير_محدد'}.json`, {type: 'application/json'});
+                navigator.share({
+                    title: 'نموذج غياب أو تأخير يوم كامل',
+                    text: 'نموذج غياب أو تأخير يوم كامل - المملكة العربية السعودية',
+                    files: [file]
+                });
+            } else {
+                navigator.clipboard.writeText(dataStr).then(() => {
+                    alert('تم نسخ بيانات النموذج إلى الحافظة.');
+                });
+            }
+        }
+
+        function newAbsenceForm() {
+            if (confirm('هل أنت متأكد من إنشاء نموذج جديد؟')) {
+                document.getElementById('absenceForm').reset();
+                clearAbsenceSignature();
+                localStorage.removeItem('absenceForm_autoSave');
+                alert('تم إنشاء نموذج جديد.');
+            }
+        }
+
+        function clearAbsenceSignature() {
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveAbsenceSignature() {
+            const canvas = document.getElementById('absenceSignatureCanvas');
+            signatureData = canvas.toDataURL();
+            alert('تم حفظ التوقيع.');
+        }
+
+        function autoSaveAbsence() {
+            // Auto-save disabled - data will be cleared on page refresh
+        }
+
+        // Unified signature functions
+        function clearUnifiedSignature() {
+            const canvas = document.getElementById('unifiedSignatureCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveUnifiedSignature() {
+            const canvas = document.getElementById('unifiedSignatureCanvas');
+            const signatureData = canvas.toDataURL();
+            localStorage.setItem('unifiedSignature', signatureData);
+            
+            // Apply to all signature canvases
+            applyUnifiedSignature();
+            alert('تم حفظ التوقيع الموحد وتطبيقه على جميع النماذج.');
+        }
+
+        function closeUnifiedSignature() {
+            document.getElementById('signatureOverlay').classList.remove('show');
+            document.getElementById('unifiedSignature').classList.remove('show');
+        }
+
+        function applyUnifiedSignature() {
+            const signatureData = localStorage.getItem('unifiedSignature');
+            if (signatureData) {
+                const canvases = ['signatureCanvas', 'absenceSignatureCanvas', 'otherSignatureCanvas'];
+                canvases.forEach(canvasId => {
+                    const canvas = document.getElementById(canvasId);
+                    if (canvas) {
+                        const ctx = canvas.getContext('2d');
+                        const img = new Image();
+                        img.onload = function() {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0);
+                        };
+                        img.src = signatureData;
+                    }
+                });
+            }
+        }
+
+        // Auto-apply unified signature on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                applyUnifiedSignature();
+            }, 1000);
+        });
+
+        // Apply unified signature on page visibility change
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                setTimeout(() => {
+                    applyUnifiedSignature();
+                }, 500);
+            }
+        });
+
+        // Apply unified signature when switching forms
+        function switchForm(formType) {
+            // Update active option
+            document.querySelectorAll('.form-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`[data-form="${formType}"]`).classList.add('active');
+
+            // Show/hide form content
+            document.querySelectorAll('.form-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${formType}FormContent`).classList.add('active');
+
+            // Update form title
+            const title = document.querySelector('.form-title');
+            if (formType === 'delay') {
+                title.textContent = 'نموذج تأخير استلام أو تسليم';
+            } else if (formType === 'absence') {
+                title.textContent = 'نموذج غياب أو تأخير يوم كامل';
+            } else {
+                title.textContent = 'نموذج آخر';
+            }
+
+            // Apply unified signature after switching
+            setTimeout(() => {
+                applyUnifiedSignature();
+            }, 100);
+        }
+
+        // Document storage functions
+        function toggleStoredDocuments() {
+            const storedDocs = document.getElementById('storedDocuments');
+            storedDocs.classList.toggle('show');
+            if (storedDocs.classList.contains('show')) {
+                loadStoredDocuments();
+            }
+        }
+
+        function loadStoredDocuments() {
+            const storedDocs = document.getElementById('storedDocuments');
+            const documents = JSON.parse(localStorage.getItem('storedDocuments') || '[]');
+            
+            storedDocs.innerHTML = '';
+            
+            if (documents.length === 0) {
+                storedDocs.innerHTML = '<p>لا توجد مستندات محفوظة</p>';
+                return;
+            }
+            
+            documents.forEach((doc, index) => {
+                const docItem = document.createElement('div');
+                docItem.className = 'document-item';
+                
+                // Check if user has delete permission
+                const canDelete = currentUser && currentUser.permissions && currentUser.permissions.delete;
+                const deleteButtonDisabled = canDelete ? '' : 'disabled';
+                const deleteButtonStyle = canDelete ? '' : 'style="opacity: 0.5; cursor: not-allowed;"';
+                
+                docItem.innerHTML = `
+                    <div class="document-info">
+                        <h4>${doc.title}</h4>
+                        <p>تاريخ الحفظ: ${doc.date}</p>
+                        <p>نوع النموذج: ${doc.type}</p>
+                    </div>
+                    <div class="document-actions">
+                        <button onclick="viewStoredDocument(${index})">عرض</button>
+                        <button onclick="loadStoredDocument(${index})">تحميل</button>
+                        <button class="btn-delete" onclick="deleteStoredDocument(${index})" ${deleteButtonDisabled} ${deleteButtonStyle}>حذف</button>
+                    </div>
+                `;
+                storedDocs.appendChild(docItem);
+            });
+        }
+
+        function clearStoredDocuments() {
+            // Check if user has delete permission
+            if (!currentUser || !currentUser.permissions || !currentUser.permissions.delete) {
+                alert('ليس لديك صلاحية لحذف المستندات!');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف جميع المستندات المحفوظة؟')) {
+                localStorage.removeItem('storedDocuments');
+                loadStoredDocuments();
+                alert('تم حذف جميع المستندات المحفوظة.');
+            }
+        }
+
+        function viewStoredDocument(index) {
+            const documents = JSON.parse(localStorage.getItem('storedDocuments') || '[]');
+            if (documents[index]) {
+                const doc = documents[index];
+                showDocumentViewer(doc);
+            }
+        }
+
+        function showDocumentViewer(document) {
+            const viewer = document.getElementById('documentViewerPanel');
+            const preview = document.getElementById('documentPreview');
+            
+            // Generate document HTML content
+            const documentHTML = generateDocumentHTML(document);
+            preview.innerHTML = documentHTML;
+            
+            // Show the viewer
+            viewer.classList.add('show');
+            
+            // Store current document for actions
+            window.currentViewingDocument = document;
+        }
+
+        function generateDocumentHTML(doc) {
+            const formData = doc.data;
+            const formType = doc.type;
+            
+            let formTitle = '';
+            let formName = '';
+            
+            if (formType === 'delay') {
+                formTitle = 'نموذج تأخير استلام أو تسليم';
+                formName = formData.name || 'غير محدد';
+            } else if (formType === 'absence') {
+                formTitle = 'نموذج غياب أو تأخير يوم كامل';
+                formName = formData.absenceName || 'غير محدد';
+            } else {
+                formTitle = 'نموذج آخر';
+                formName = formData.otherName || 'غير محدد';
+            }
+            
+            return `
+                <div class="document-header">
+                    <div class="header">
+                        <div>المملكة العربية السعودية</div>
+                        <div>وزارة الداخلية</div>
+                    </div>
+                    <div class="form-title">${formTitle}</div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-cell">
+                            <div class="form-group">
+                                <label>الاسم:</label>
+                                <div class="field-value">${formData.name || formData.absenceName || formData.otherName || ''}</div>
+                            </div>
+                        </div>
+                        <div class="info-cell">
+                            <div class="form-group">
+                                <label>${formType === 'delay' ? 'الرقم العسكري:' : formType === 'absence' ? 'الرقم العسكري:' : 'الرقم:'}</label>
+                                <div class="field-value">${formData.militaryNumber || formData.absenceMilitaryNumber || formData.otherNumber || ''}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-cell">
+                            <div class="form-group">
+                                <label>${formType === 'delay' ? 'الرتبة:' : formType === 'absence' ? 'الرتبة:' : 'الرتبة:'}</label>
+                                <div class="field-value">${formData.rank || formData.absenceRank || formData.otherTitle || ''}</div>
+                            </div>
+                        </div>
+                        <div class="info-cell">
+                            <div class="form-group">
+                                <label>${formType === 'delay' ? 'الوحدة:' : formType === 'absence' ? 'الوحدة:' : 'القسم:'}</label>
+                                <div class="field-value">${formData.unit || formData.absenceUnit || formData.otherDepartment || ''}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${formType === 'delay' ? `
+                    <div class="form-group">
+                        <label>ما سبب تأخيرك عن الاستلام أو التسليم؟</label>
+                        <div class="field-value">${formData.delayReason || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>هل لديك ما يثبت صحة الأقوال؟</label>
+                        <div class="field-value">${formData.evidence || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>هل تتعهد بعدم التكرار مرة أخرى؟</label>
+                        <div class="field-value">${formData.commitment || ''}</div>
+                    </div>
+                ` : formType === 'absence' ? `
+                    <div class="form-group">
+                        <label>ما سبب غيابك / تأخيرك عن الدوام ليوم كامل؟</label>
+                        <div class="field-value">${formData.absenceReason || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>هل لديك مايثبت صحة اقوالك؟</label>
+                        <div class="field-value">${formData.absenceSupport || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>هل تتعهد بعدم تكرار الغياب أو التأخير مرة أخرى؟</label>
+                        <div class="field-value">${formData.absencePledge || ''}</div>
+                    </div>
+                ` : `
+                    <div class="form-group">
+                        <label>الموضوع:</label>
+                        <div class="field-value">${formData.otherSubject || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف:</label>
+                        <div class="field-value">${formData.otherDescription || ''}</div>
+                    </div>
+                    <div class="form-group">
+                        <label>معلومات إضافية:</label>
+                        <div class="field-value">${formData.otherAdditional || ''}</div>
+                    </div>
+                `}
+                
+                <div class="signature-section">
+                    <div class="signature-row">
+                        <div class="signature-cell">
+                            <h3>التوقيع</h3>
+                            <div class="signature-box">
+                                ${formData.signature ? `<img src="${formData.signature}" style="max-width: 100%; height: auto;">` : ''}
+                            </div>
+                        </div>
+                        <div class="signature-cell">
+                            <h3>بيانات القائد</h3>
+                            <div class="commander-info">
+                                <p><strong>الاسم:</strong> عبدالله الزهراني</p>
+                                <p><strong>الرتبة:</strong> مقدم</p>
+                                <p><strong>المنصب:</strong> قائد فرقة N3</p>
+                                <p><strong>الوحدة:</strong> قسم العمليات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadStoredDocument(index) {
+            const documents = JSON.parse(localStorage.getItem('storedDocuments') || '[]');
+            if (documents[index]) {
+                const doc = documents[index];
+                // Load the document data into the appropriate form
+                if (doc.type === 'delay') {
+                    switchForm('delay');
+                    populateForm(doc.data);
+                } else if (doc.type === 'absence') {
+                    switchForm('absence');
+                    populateAbsenceForm(doc.data);
+                } else if (doc.type === 'other') {
+                    switchForm('other');
+                    populateOtherForm(doc.data);
+                }
+                alert('تم تحميل المستند بنجاح.');
+            }
+        }
+
+        function deleteStoredDocument(index) {
+            // Check if user has delete permission
+            if (!currentUser || !currentUser.permissions || !currentUser.permissions.delete) {
+                alert('ليس لديك صلاحية لحذف المستندات!');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف هذا المستند؟')) {
+                const documents = JSON.parse(localStorage.getItem('storedDocuments') || '[]');
+                documents.splice(index, 1);
+                localStorage.setItem('storedDocuments', JSON.stringify(documents));
+                loadStoredDocuments();
+                alert('تم حذف المستند.');
+            }
+        }
+
+        function storeDocument(title, type, data) {
+            const documents = JSON.parse(localStorage.getItem('storedDocuments') || '[]');
+            const newDoc = {
+                title: title,
+                type: type,
+                data: data,
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            documents.push(newDoc);
+            localStorage.setItem('storedDocuments', JSON.stringify(documents));
+        }
+
+        function populateAbsenceForm(data) {
+            Object.keys(data).forEach(key => {
+                const element = document.getElementById(key);
+                if (element && key !== 'signature') {
+                    element.value = data[key];
+                }
+            });
+            
+            if (data.signature) {
+                const canvas = document.getElementById('absenceSignatureCanvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = data.signature;
+            }
+        }
+
+        function populateOtherForm(data) {
+            Object.keys(data).forEach(key => {
+                const element = document.getElementById(key);
+                if (element && key !== 'signature') {
+                    element.value = data[key];
+                }
+            });
+            
+            if (data.signature) {
+                const canvas = document.getElementById('otherSignatureCanvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.onload = function() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = data.signature;
+            }
+        }
+
+        // PDF Generation function
+        function saveAsPDF(formType, formData) {
+            // Create a new window for printing
+            const printWindow = window.open('', '_blank');
+            
+            let formTitle = '';
+            let formName = '';
+            
+            if (formType === 'delay') {
+                formTitle = 'نموذج تأخير استلام أو تسليم';
+                formName = formData.name || 'غير محدد';
+            } else if (formType === 'absence') {
+                formTitle = 'نموذج غياب أو تأخير يوم كامل';
+                formName = formData.absenceName || 'غير محدد';
+            } else {
+                formTitle = 'نموذج آخر';
+                formName = formData.otherName || 'غير محدد';
+            }
+            
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html dir="rtl" lang="ar">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${formTitle}</title>
+                    <style>
+                        @page {
+                            margin: 0.5cm;
+                            size: A4;
+                        }
+                        
+                        body {
+                            font-family: Arial, sans-serif;
+                            font-size: 11pt;
+                            line-height: 1.3;
+                            margin: 0;
+                            padding: 0;
+                            color: black;
+                            background: white;
+                        }
+                        
+                        .header {
+                            text-align: center;
+                            border: 2px solid #000;
+                            padding: 10px;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .form-title {
+                            text-align: center;
+                            border-bottom: 2px solid #000;
+                            margin: 15px 0;
+                            padding: 8px 0;
+                            font-size: 16pt;
+                        }
+                        
+                        .info-grid {
+                            display: table;
+                            width: 100%;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .info-row {
+                            display: table-row;
+                        }
+                        
+                        .info-cell {
+                            display: table-cell;
+                            width: 50%;
+                            padding: 5px;
+                            vertical-align: top;
+                        }
+                        
+                        .form-group {
+                            margin-bottom: 10px;
+                        }
+                        
+                        .form-group label {
+                            font-weight: bold;
+                            display: block;
+                            margin-bottom: 3px;
+                        }
+                        
+                        .form-group input,
+                        .form-group textarea {
+                            border: 1px solid #000;
+                            background: white;
+                            padding: 5px;
+                            font-size: 11pt;
+                            width: 100%;
+                            box-sizing: border-box;
+                        }
+                        
+                        .form-group textarea {
+                            min-height: 60px;
+                        }
+                        
+                        .declaration {
+                            border: 1px solid #000;
+                            padding: 10px;
+                            margin: 15px 0;
+                        }
+                        
+                        .declaration h3 {
+                            font-size: 12pt;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .declaration p {
+                            font-size: 10pt;
+                            line-height: 1.4;
+                        }
+                        
+                        .signature-section {
+                            border-top: 2px solid #000;
+                            padding-top: 15px;
+                            margin-top: 20px;
+                        }
+                        
+                        .signature-row {
+                            display: table;
+                            width: 100%;
+                        }
+                        
+                        .signature-cell {
+                            display: table-cell;
+                            width: 50%;
+                            vertical-align: top;
+                            padding: 5px;
+                        }
+                        
+                        .commander-info {
+                            border: 1px solid #000;
+                            padding: 10px;
+                        }
+                        
+                        .commander-info h3 {
+                            font-size: 12pt;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .commander-info p {
+                            font-size: 10pt;
+                            margin-bottom: 3px;
+                        }
+                        
+                        .signature-box {
+                            border: 1px solid #000;
+                            min-height: 60px;
+                            width: 100%;
+                        }
+                        
+                        .footer {
+                            border-top: 2px solid #000;
+                            margin-top: 20px;
+                            padding: 10px;
+                            text-align: center;
+                            font-size: 10pt;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div>المملكة العربية السعودية</div>
+                        <div>وزارة الداخلية</div>
+                    </div>
+                    
+                    <div class="form-title">${formTitle}</div>
+                    
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <div class="info-cell">
+                                <div class="form-group">
+                                    <label>الاسم:</label>
+                                    <div style="border: 1px solid #000; padding: 5px; min-height: 20px;">${formData.name || formData.absenceName || formData.otherName || ''}</div>
+                                </div>
+                            </div>
+                            <div class="info-cell">
+                                <div class="form-group">
+                                    <label>${formType === 'delay' ? 'الرقم العسكري:' : formType === 'absence' ? 'الرقم العسكري:' : 'الرقم:'}</label>
+                                    <div style="border: 1px solid #000; padding: 5px; min-height: 20px;">${formData.militaryNumber || formData.absenceMilitaryNumber || formData.otherNumber || ''}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-cell">
+                                <div class="form-group">
+                                    <label>${formType === 'delay' ? 'الرتبة:' : formType === 'absence' ? 'الرتبة:' : 'المسمى الوظيفي:'}</label>
+                                    <div style="border: 1px solid #000; padding: 5px; min-height: 20px;">${formData.rank || formData.absenceRank || formData.otherTitle || ''}</div>
+                                </div>
+                            </div>
+                            <div class="info-cell">
+                                <div class="form-group">
+                                    <label>${formType === 'delay' ? 'الوحدة:' : formType === 'absence' ? 'الوحدة:' : 'القسم:'}</label>
+                                    <div style="border: 1px solid #000; padding: 5px; min-height: 20px;">${formData.unit || formData.absenceUnit || formData.otherDepartment || ''}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    ${formType === 'delay' ? `
+                        <div class="form-group">
+                            <label>ما سبب تأخيرك عن الاستلام أو التسليم؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.delayReason || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>هل لديك ما يثبت صحة الأقوال؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.evidence || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>هل تتعهد بعدم التكرار مرة أخرى؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.commitment || ''}</div>
+                        </div>
+                    ` : formType === 'absence' ? `
+                        <div class="form-group">
+                            <label>ما سبب غيابك / تأخيرك عن الدوام ليوم كامل؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.absenceReason || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>هل لديك مايثبت صحة اقوالك؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.absenceSupport || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>هل تتعهد بعدم تكرار الغياب أو التأخير مرة أخرى؟</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.absencePledge || ''}</div>
+                        </div>
+                    ` : `
+                        <div class="form-group">
+                            <label>الموضوع:</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 20px;">${formData.otherSubject || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف:</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.otherDescription || ''}</div>
+                        </div>
+                        <div class="form-group">
+                            <label>معلومات إضافية:</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 60px;">${formData.otherAdditional || ''}</div>
+                        </div>
+                    `}
+                    
+                    <div class="declaration">
+                        <h3>الإقرار</h3>
+                        <p>أتعهد أنا المذكور بياناتي أعلاه بعدم تكرار التأخير عن الاستلام أو التسليم مستقبلاً، وأن جميع المعلومات الواردة أعلاه صحيحة وتحت مسؤوليتي الكاملة.</p>
+                        <div class="form-group">
+                            <label>معلومات إضافية (اختياري):</label>
+                            <div style="border: 1px solid #000; padding: 5px; min-height: 40px;">${formData.additionalInfo || formData.absenceAdditional || ''}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="signature-section">
+                        <div class="signature-row">
+                            <div class="signature-cell">
+                                <h3>التوقيع</h3>
+                                <div class="signature-box">
+                                    ${formData.signature ? `<img src="${formData.signature}" style="width: 100%; height: 60px; object-fit: contain;">` : ''}
+                                </div>
+                            </div>
+                            <div class="signature-cell">
+                                <h3>بيانات القائد</h3>
+                                <div class="commander-info">
+                                    <p><strong>الاسم:</strong> عبدالله الزهراني</p>
+                                    <p><strong>الرتبة:</strong> مقدم</p>
+                                    <p><strong>المنصب:</strong> قائد فرقة N3</p>
+                                    <p><strong>الوحدة:</strong> قسم العمليات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer">
+                        المملكة العربية السعودية - وزارة الداخلية
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(htmlContent);
+            printWindow.document.close();
+            
+            // Wait for content to load then print
+            printWindow.onload = function() {
+                setTimeout(() => {
+                    printWindow.print();
+                    printWindow.close();
+                }, 500);
+            };
+        }
+
+        // User Management System
+        let systemUsers = [
+            { username: 'admin', password: '2030', role: 'admin' }
+        ];
+
+        // Load users from localStorage
+        function loadUsers() {
+            const savedUsers = localStorage.getItem('systemUsers');
+            if (savedUsers) {
+                systemUsers = JSON.parse(savedUsers);
+            }
+        }
+
+        // Save users to localStorage
+        function saveUsers() {
+            localStorage.setItem('systemUsers', JSON.stringify(systemUsers));
+        }
+
+        // Display users list
+        function displayUsers() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            
+            systemUsers.forEach((user, index) => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                
+                // Create permissions display
+                const permissionsList = user.permissions ? Object.keys(user.permissions).filter(perm => user.permissions[perm]).join(', ') : 'لا توجد صلاحيات';
+                
+                // Check if current user can delete users
+                const canDeleteUser = currentUser && currentUser.permissions && currentUser.permissions.delete;
+                const deleteButtonDisabled = (user.username === 'admin' || !canDeleteUser) ? 'disabled' : '';
+                const deleteButtonStyle = (user.username === 'admin' || !canDeleteUser) ? 'style="opacity: 0.5; cursor: not-allowed;"' : '';
+                
+                userItem.innerHTML = `
+                    <div class="user-info-item">
+                        <div class="username">${user.username}</div>
+                        <div class="role">${user.role === 'admin' ? 'مدير' : 'مستخدم'}</div>
+                        <div class="permissions">الصلاحيات: ${permissionsList}</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn-small btn-edit" onclick="editUser(${index})">تعديل</button>
+                        <button class="btn-small btn-permissions" onclick="editUserPermissions(${index})">الصلاحيات</button>
+                        <button class="btn-small btn-delete" onclick="deleteUser(${index})" ${deleteButtonDisabled} ${deleteButtonStyle}>حذف</button>
+                    </div>
+                `;
+                usersList.appendChild(userItem);
+            });
+        }
+
+        // Add new user
+        function addUser(username, password, role, permissions) {
+            // Check if username already exists
+            if (systemUsers.find(user => user.username === username)) {
+                alert('اسم المستخدم موجود بالفعل!');
+                return false;
+            }
+            
+            systemUsers.push({ username, password, role, permissions });
+            saveUsers();
+            displayUsers();
+            return true;
+        }
+
+        // Edit user
+        function editUser(index) {
+            const user = systemUsers[index];
+            const newPassword = prompt('أدخل كلمة المرور الجديدة:', user.password);
+            if (newPassword !== null) {
+                systemUsers[index].password = newPassword;
+                saveUsers();
+                displayUsers();
+                alert('تم تحديث كلمة المرور بنجاح!');
+            }
+        }
+
+        // Edit user permissions
+        function editUserPermissions(index) {
+            const user = systemUsers[index];
+            
+            // Create permissions dialog
+            const dialog = document.createElement('div');
+            dialog.className = 'permissions-dialog';
+            dialog.innerHTML = `
+                <div class="dialog-content">
+                    <h4>تعديل صلاحيات المستخدم: ${user.username}</h4>
+                    <div class="permissions-section">
+                        <div class="permission-checkboxes">
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermCreate" ${user.permissions?.create ? 'checked' : ''}>
+                                    إنشاء النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermEdit" ${user.permissions?.edit ? 'checked' : ''}>
+                                    تعديل النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermDelete" ${user.permissions?.delete ? 'checked' : ''}>
+                                    حذف النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermPrint" ${user.permissions?.print ? 'checked' : ''}>
+                                    طباعة النماذج
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermSignature" ${user.permissions?.signature ? 'checked' : ''}>
+                                    التوقيع
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermDocuments" ${user.permissions?.documents ? 'checked' : ''}>
+                                    إدارة المستندات
+                                </label>
+                            </div>
+                            <div class="permission-item">
+                                <label>
+                                    <input type="checkbox" id="editPermManageUsers" ${user.permissions?.manageUsers ? 'checked' : ''}>
+                                    إدارة المستخدمين
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-primary" onclick="saveUserPermissions(${index})">حفظ</button>
+                        <button class="btn btn-secondary" onclick="closePermissionsDialog()">إلغاء</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(dialog);
+        }
+
+        // Save user permissions
+        function saveUserPermissions(index) {
+            const permissions = {
+                create: document.getElementById('editPermCreate').checked,
+                edit: document.getElementById('editPermEdit').checked,
+                delete: document.getElementById('editPermDelete').checked,
+                print: document.getElementById('editPermPrint').checked,
+                signature: document.getElementById('editPermSignature').checked,
+                documents: document.getElementById('editPermDocuments').checked,
+                manageUsers: document.getElementById('editPermManageUsers').checked
+            };
+            
+            systemUsers[index].permissions = permissions;
+            saveUsers();
+            displayUsers();
+            closePermissionsDialog();
+            alert('تم تحديث الصلاحيات بنجاح!');
+        }
+
+        // Close permissions dialog
+        function closePermissionsDialog() {
+            const dialog = document.querySelector('.permissions-dialog');
+            if (dialog) {
+                dialog.remove();
+            }
+        }
+
+        // Delete user
+        function deleteUser(index) {
+            // Check if user has delete permission
+            if (!currentUser || !currentUser.permissions || !currentUser.permissions.delete) {
+                alert('ليس لديك صلاحية لحذف المستخدمين!');
+                return;
+            }
+            
+            const user = systemUsers[index];
+            if (user.username === 'admin') {
+                alert('لا يمكن حذف المستخدم الرئيسي!');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                systemUsers.splice(index, 1);
+                saveUsers();
+                displayUsers();
+                alert('تم حذف المستخدم بنجاح!');
+            }
+        }
+
+        // Handle add user form
+        document.getElementById('addUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('newUserRole').value;
+            
+            // Get permissions from checkboxes
+            const permissions = {
+                create: document.getElementById('permCreate').checked,
+                edit: document.getElementById('permEdit').checked,
+                delete: document.getElementById('permDelete').checked,
+                print: document.getElementById('permPrint').checked,
+                signature: document.getElementById('permSignature').checked,
+                documents: document.getElementById('permDocuments').checked,
+                manageUsers: document.getElementById('permManageUsers').checked
+            };
+            
+            if (addUser(username, password, role, permissions)) {
+                document.getElementById('addUserForm').reset();
+                // Reset default permissions
+                document.getElementById('permCreate').checked = true;
+                document.getElementById('permPrint').checked = true;
+                document.getElementById('permSignature').checked = true;
+                alert('تم إضافة المستخدم بنجاح!');
+            }
+        });
+
+        // User management is now handled by separate page (users.html)
+
+        // Close user management panel
+        document.getElementById('closeUserManagement').addEventListener('click', function() {
+            document.getElementById('userManagementPanel').classList.remove('show');
+        });
+
+        // Close panel when clicking outside
+        document.getElementById('userManagementPanel').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        // Initialize user management
+        loadUsers();
+
+        // Document Viewer Functions
+        document.getElementById('closeDocumentViewer').addEventListener('click', function() {
+            document.getElementById('documentViewerPanel').classList.remove('show');
+        });
+
+        document.getElementById('closeViewerBtn').addEventListener('click', function() {
+            document.getElementById('documentViewerPanel').classList.remove('show');
+        });
+
+        document.getElementById('printDocumentBtn').addEventListener('click', function() {
+            if (window.currentViewingDocument) {
+                printDocument(window.currentViewingDocument);
+            }
+        });
+
+        document.getElementById('downloadDocumentBtn').addEventListener('click', function() {
+            if (window.currentViewingDocument) {
+                downloadDocumentAsPDF(window.currentViewingDocument);
+            }
+        });
+
+        // Close document viewer when clicking outside
+        document.getElementById('documentViewerPanel').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        function printDocument(doc) {
+            const printWindow = window.open('', '_blank');
+            const documentHTML = generateDocumentHTML(doc);
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html dir="rtl" lang="ar">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>طباعة المستند</title>
+                    <style>
+                        @page {
+                            margin: 0.5cm;
+                            size: A4;
+                        }
+                        
+                        body {
+                            font-family: Arial, sans-serif;
+                            font-size: 11pt;
+                            line-height: 1.3;
+                            margin: 0;
+                            padding: 0;
+                            color: black;
+                            background: white;
+                        }
+                        
+                        .document-header {
+                            text-align: center;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .header {
+                            border: 2px solid #000;
+                            padding: 10px;
+                            margin-bottom: 15px;
+                            font-weight: bold;
+                        }
+                        
+                        .form-title {
+                            text-align: center;
+                            border-bottom: 2px solid #000;
+                            margin: 15px 0;
+                            padding: 8px 0;
+                            font-size: 16pt;
+                            font-weight: bold;
+                        }
+                        
+                        .info-grid {
+                            display: table;
+                            width: 100%;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .info-row {
+                            display: table-row;
+                        }
+                        
+                        .info-cell {
+                            display: table-cell;
+                            width: 50%;
+                            padding: 5px;
+                            vertical-align: top;
+                        }
+                        
+                        .form-group {
+                            margin-bottom: 10px;
+                        }
+                        
+                        .form-group label {
+                            font-weight: bold;
+                            display: block;
+                            margin-bottom: 3px;
+                        }
+                        
+                        .field-value {
+                            border: 1px solid #000;
+                            background: white;
+                            padding: 5px;
+                            font-size: 11pt;
+                            min-height: 20px;
+                        }
+                        
+                        .signature-section {
+                            border-top: 2px solid #000;
+                            padding-top: 15px;
+                            margin-top: 20px;
+                        }
+                        
+                        .signature-row {
+                            display: table;
+                            width: 100%;
+                        }
+                        
+                        .signature-cell {
+                            display: table-cell;
+                            width: 50%;
+                            vertical-align: top;
+                            padding: 5px;
+                        }
+                        
+                        .commander-info {
+                            border: 1px solid #000;
+                            padding: 10px;
+                        }
+                        
+                        .commander-info h3 {
+                            font-size: 12pt;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .commander-info p {
+                            font-size: 10pt;
+                            margin-bottom: 3px;
+                        }
+                        
+                        .signature-box {
+                            border: 1px solid #000;
+                            min-height: 60px;
+                            width: 100%;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${documentHTML}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        }
+
+        function downloadDocumentAsPDF(doc) {
+            // Use the existing saveAsPDF function
+            saveAsPDF(doc.type, doc.data);
+        }
+    </script>
+</body>
+</html>
